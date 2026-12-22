@@ -16,19 +16,16 @@ const navigation = [
 const slides = [
   {
     image: "/kiwi/agentes.webp",
-    label: "Agentes de IA",
     title: ["Agentes de IA", "que trabajan", "con tu equipo."],
     text: "Automatizamos la atención y el seguimiento de clientes para que tu equipo tenga más tiempo para vender y asesorar.",
   },
   {
     image: "/kiwi/ventas.webp",
-    label: "Ventas",
     title: ["Más tiempo", "para cerrar", "cada venta."],
     text: "La IA identifica qué busca cada cliente y cuánto quiere invertir. Tu asesor recibe los datos para preparar una propuesta.",
   },
   {
     image: "/kiwi/soporte.webp",
-    label: "Atención",
     title: ["Atención al", "cliente con", "apoyo de IA."],
     text: "El agente responde las consultas frecuentes y pasa los casos especiales a tu equipo con el historial de la conversación.",
   },
@@ -111,7 +108,7 @@ export function HomeHero({ contact }: { contact: string }) {
           }}
         >
           <div aria-live="polite" aria-atomic="true">
-            <div key={slide.label} className={styles.copy}>
+            <div key={slide.image} className={styles.copy}>
               <h1>
                 <span>{slide.title[0]}</span>{" "}
                 <span>{slide.title[1]}</span>{" "}
@@ -130,23 +127,9 @@ export function HomeHero({ contact }: { contact: string }) {
           </div>
         </div>
 
-        <div className={styles.controls}>
-          <div className={styles.selector}>
-            {slides.map(({ label }, index) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={index === current}
-                onClick={() => setCurrent(index)}
-              >
-                <span>0{index + 1}</span> {label}
-              </button>
-            ))}
-          </div>
-          <div className={styles.arrows}>
-            <button type="button" aria-label="Servicio anterior" onClick={() => move(-1)}><ArrowLeft size={21} /></button>
-            <button type="button" aria-label="Servicio siguiente" onClick={() => move(1)}><ArrowRight size={21} /></button>
-          </div>
+        <div className={`${styles.arrows} ${styles.controls}`}>
+          <button type="button" aria-label="Servicio anterior" onClick={() => move(-1)}><ArrowLeft size={21} /></button>
+          <button type="button" aria-label="Servicio siguiente" onClick={() => move(1)}><ArrowRight size={21} /></button>
         </div>
       </div>
     </section>

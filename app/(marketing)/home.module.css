@@ -65,7 +65,7 @@
 }
 
 .header, .header nav, .headerCta, .heroActions, .button, .explore,
-.controls, .selector, .arrows, .arrows button, .footer, .footer a {
+.arrows, .arrows button, .footer, .footer a {
   display: flex;
   align-items: center;
 }
@@ -179,39 +179,9 @@
 }
 
 .controls {
-  justify-content: space-between;
-  gap: 36px;
+  justify-content: flex-end;
   padding-bottom: clamp(28px, 4.7svh, 60px);
 }
-
-.selector { gap: 20px; }
-.selector button {
-  position: relative;
-  width: clamp(142px, 13.6vw, 220px);
-  text-align: left;
-  padding: 16px 0 4px;
-  border-top: 1px solid #ffffff61;
-  color: #ffffffc9;
-  transition: color .25s;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.selector button::before {
-  content: "";
-  position: absolute;
-  inset: -1px 0 auto;
-  height: 2px;
-  background: var(--lime);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .55s cubic-bezier(.2,.62,.27,1);
-}
-
-.selector button[aria-pressed="true"]::before { transform: scaleX(1); }
-.selector button:is(:hover, [aria-pressed="true"]) { color: white; }
-.selector button span { font-size: 12px; margin-right: 10px; font-variant-numeric: tabular-nums; }
-.selector button[aria-pressed="true"] span { color: var(--lime); }
 
 .arrows { gap: 10px; }
 .arrows button {
@@ -322,19 +292,21 @@
   .heroActions { margin-top: 26px; gap: 18px; }
   .heroActions .button { padding-inline: 17px; min-height: 50px; gap: 9px; font-size: 14px; }
   .explore { gap: 5px; font-size: 13px; }
-  .controls { padding-bottom: 21px; }
-  .selector { width: 100%; gap: 12px; }
-  .selector button { white-space: nowrap; font-size: 13px; width: auto; flex: 1; padding-block: 14px; }
-  .selector button:first-child { flex: 1.25; }
-  .selector button span { margin-right: 4px; font-size: 10px; }
-  .arrows { display: none; }
+  .sectionHead .arrows { display: none; }
+  .controls:not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    padding: 0;
+  }
 }
 
 @media (max-width: 400px) {
   .heroActions { gap: 14px; }
   .heroActions .button { padding-inline: 14px; font-size: 13px; gap: 7px; }
   .explore { font-size: 12px; }
-  .selector button span { display: none; }
   .copy p { font-size: 15px; }
   .logo { width: 100px; }
 }
