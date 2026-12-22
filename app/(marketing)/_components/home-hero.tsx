@@ -8,8 +8,8 @@ import styles from "../home.module.css";
 
 const navigation = [
   ["Soluciones", "#soluciones"],
-  ["Sectores", "#sectores"],
   ["Cómo trabajamos", "#enfoque"],
+  ["Otros sistemas", "#sistemas"],
   ["Preguntas frecuentes", "#preguntas"],
 ];
 
@@ -21,16 +21,16 @@ const slides = [
     text: "Automatizamos la atención y el seguimiento de clientes para que tu equipo tenga más tiempo para vender y asesorar.",
   },
   {
-    image: "/kiwi/turnos.webp",
-    label: "Turnos",
-    title: ["Una agenda", "para todos", "tus turnos."],
-    text: "Tus clientes eligen un horario, confirman su reserva y reciben recordatorios. Tu equipo gestiona los cambios desde la agenda.",
+    image: "/kiwi/ventas.webp",
+    label: "Ventas",
+    title: ["Más tiempo", "para cerrar", "cada venta."],
+    text: "La IA identifica qué busca cada cliente y cuánto quiere invertir. Tu asesor recibe los datos para preparar una propuesta.",
   },
   {
-    image: "/kiwi/comandas.webp",
-    label: "Comandas",
-    title: ["Pedidos claros", "del salón", "a la cocina."],
-    text: "El personal registra la comanda en la mesa. Cocina recibe los detalles y avisa al salón cuando el pedido está listo.",
+    image: "/kiwi/soporte.webp",
+    label: "Atención",
+    title: ["Atención al", "cliente con", "apoyo de IA."],
+    text: "El agente responde las consultas frecuentes y pasa los casos especiales a tu equipo con el historial de la conversación.",
   },
 ];
 
