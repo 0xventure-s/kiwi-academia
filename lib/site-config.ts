@@ -1,6 +1,11 @@
 const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://kiwi-academia.vercel.app";
+  : "https://thekiwihub.vercel.app";
+
+const configuredUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "");
+const publicUrl = configuredUrl && configuredUrl !== "https://kiwi-academia.vercel.app"
+  ? configuredUrl
+  : productionUrl;
 
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "Kiwi Hub";
 
@@ -11,24 +16,24 @@ const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(
 
 export const siteConfig = {
   name: siteName,
-  defaultTitle: `${siteName} | Transformación digital para empresas`,
+  defaultTitle: `${siteName} | Agentes de IA para empresas`,
   description:
     process.env.NEXT_PUBLIC_SITE_DESCRIPTION ||
-    "Transformación digital para pymes y empresas con sistemas de turnos, comandas y agentes de inteligencia artificial.",
+    "Agentes de IA para atender consultas, coordinar turnos y gestionar pedidos.",
   shortDescription: "Sistemas e inteligencia artificial para pymes y empresas.",
-  url: (process.env.NEXT_PUBLIC_APP_URL || productionUrl).replace(/\/$/, ""),
+  url: publicUrl,
   locale: "es_AR",
   language: "es-AR",
-  logo: "/thiings/kiwi.png",
+  logo: "/kiwi/marca-oscura.webp",
   icons: {
     favicon: "/icons/kiwi-32.png",
     app: "/icons/kiwi-192.png",
     large: "/icons/kiwi-512.png",
     apple: "/icons/apple-touch-icon.png",
   },
-  ogImage: "/og/kiwi-hub-og.png",
+  ogImage: "/kiwi/portada.jpg",
   ogImageAlt:
-    "Kiwi Hub: sistemas e inteligencia artificial para empresas",
+    "Kiwi Hub · Agentes de IA para empresas",
   contactPhone: whatsappNumber ? `+${whatsappNumber}` : undefined,
   keywords: [
     "transformación digital",
@@ -44,12 +49,12 @@ export const siteConfig = {
     {
       name: "Sistema de turnos",
       description:
-        "Reservas, disponibilidad, recordatorios y seguimiento en un flujo claro para el negocio y sus clientes.",
+        "Consulta de horarios disponibles, confirmación de reservas y envío de recordatorios.",
     },
     {
       name: "Sistema de comandas",
       description:
-        "Mesas, pedidos y estados de preparación conectados para coordinar salón y cocina.",
+        "Registro de pedidos por mesa y seguimiento de la preparación entre el salón y la cocina.",
     },
     {
       name: "Agentes de inteligencia artificial",
